@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "predeploy": "ng build --base-href /webme-ai/ && cmd /c \"copy dist\\meui\\browser\\index.html dist\\meui\\browser\\404.html\"",
+    "deploy": "gh-pages -d dist/meui/browser"
   },
   "private": true,
   "packageManager": "npm@11.14.1",
@@ -30,6 +32,7 @@
     "@angular/cli": "^21.2.11",
     "@angular/compiler-cli": "^21.2.0",
     "@tailwindcss/postcss": "^4.3.0",
+    "gh-pages": "^6.3.0",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",

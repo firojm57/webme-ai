@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@import "tailwindcss";
+
+/* 1. Selector strategy for manual dark mode toggling */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 2. Unified Brand Style Variables for Light / Dark Themes */
+:root {
+  --brand-50: #eff6ff;
+  --brand-100: #dbeafe;
+  --brand-500: #3b82f6;
+  --brand-600: #2563eb;
+  --brand-700: #1d4ed8;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+
+  --card-bg: #ffffff;
+  --bg-workspace: #f8fafc;
+  --border-slate: #e2e8f0;
+}
+
+.dark {
+  --brand-50: #1e293b;
+  --brand-100: #334155;
+  --brand-500: #3b82f6;
+  --brand-600: #2563eb;
+  --brand-700: #60a5fa;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  --card-bg: #1e293b;
+  --bg-workspace: #0f172a;
+  --border-slate: #334155;
+}
+
+/* 3. CSS-First Design Configuration tokens for Tailwind v4 */
+@theme {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+
+  --color-card-bg: var(--card-bg);
+  --color-bg-workspace: var(--bg-workspace);
+  --color-border-slate: var(--border-slate);
+
+  --scale-102: 1.02;
+
+  --shadow-premium: 0 10px 30px -3px rgba(0, 0, 0, 0.04), 0 4px 12px -2px rgba(0, 0, 0, 0.02);
+  --shadow-card-inset: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+
+  --animate-spin-slow: spin 12s linear infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 4. Single Point of Truth Typography (Unifies font family inheritance) */
+body, button, select, textarea, input {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  color: var(--text-primary);
+  background-color: var(--bg-workspace);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 5. Premium custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* 6. Orbital Swirling Glow Keyframes */
+@keyframes orb-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 0 60px rgba(59, 130, 246, 0.45);
+  }
+}
+
+.animate-orb-glow {
+  animation: orb-float 6s ease-in-out infinite;
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-reverse 20s linear infinite;
+}

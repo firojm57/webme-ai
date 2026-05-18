@@ -1,0 +1,5 @@
+/* Scoped SideNavComponent styles. Global parameters inherit from Tailwind. */
+.text-xxs {
+  font-size: 0.65rem;
+  line-height: 0.85rem;
+}

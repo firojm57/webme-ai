@@ -1,0 +1,295 @@
+<div class="w-full md:w-[380px] lg:w-[420px] bg-slate-50 dark:bg-slate-900/50 border-r border-slate-200 dark:border-slate-800 h-full py-4.5 px-5 flex flex-col justify-between shrink-0 overflow-y-auto scrollbar-none">
+  
+  <!-- Configuration Form Upper Section -->
+  <div class="space-y-3.5">
+    
+    <!-- Title Header -->
+    <div>
+      <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">{{ 'SIDEBAR.TITLE' | translate }}</h1>
+      <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">{{ 'SIDEBAR.SUBTITLE' | translate }}</p>
+    </div>
+
+    <!-- Drag & Drop Upload Section (Extremely compact inline layout matching mockup) -->
+    <div class="space-y-1.5">
+      <h3 class="text-xs font-bold text-slate-800 dark:text-slate-200">{{ 'INPUT.UPLOAD_TITLE' | translate }}</h3>
+      
+      <div 
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+        (click)="fileInput.click()"
+        class="w-full border-2 border-dashed rounded-2xl py-3 px-4 bg-white dark:bg-slate-800 flex items-center justify-center gap-3.5 cursor-pointer transition-all duration-300 border-slate-200 dark:border-slate-700 hover:border-slate-350 dark:hover:border-slate-600 hover:bg-slate-50/50 dark:hover:bg-slate-800/80 hover:shadow-premium"
+      >
+        <input 
+          #fileInput 
+          type="file" 
+          (change)="onFileSelected($event)" 
+          class="hidden" 
+          accept="image/*,.svg"
+          aria-label="File upload input"
+        />
+        
+        <svg class="w-7 h-7 text-brand-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+
+        <div class="text-left overflow-hidden">
+          @if (uploadedFileName()) {
+            <p class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate max-w-[240px]">
+              {{ uploadedFileName() }}
+            </p>
+            <p class="text-[9.5px] text-brand-600 dark:text-brand-400 font-semibold mt-0.5">
+              Click to replace file
+            </p>
+          } @else {
+            <p class="text-xs font-bold text-slate-700 dark:text-slate-300">
+              Drag and drop an image or <span class="text-brand-600 dark:text-brand-400 hover:underline">browse</span>
+            </p>
+            <p class="text-[9.5px] text-slate-400 dark:text-slate-500 font-semibold mt-0.5">
+              Supports: PNG, JPG, SVG (Max 10MB)
+            </p>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Dropdowns Configurations Area -->
+    <div class="space-y-3.5">
+      <h3 class="text-xs font-bold text-slate-850 dark:text-slate-200 pt-2 border-t border-slate-200/60 dark:border-slate-800/80">Project Configuration</h3>
+
+      <!-- 1. Technology Selector -->
+      <div class="space-y-1 relative">
+        <label class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Technology</label>
+        <div class="relative">
+          <button 
+            type="button"
+            (click)="toggleTechDropdown($event)"
+            [disabled]="isGenerating()"
+            class="flex items-center justify-between w-full pl-4 pr-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 text-sm font-semibold hover:border-slate-300 dark:hover:border-slate-600 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm"
+          >
+            <div class="flex items-center gap-3">
+              @if (selectedTech() === 'react') {
+                <svg class="w-5 h-5 text-[#00d8ff]" viewBox="-11.5 -10.23 23 20.46" fill="none" stroke="currentColor" stroke-width="1.2">
+                  <circle cx="0" cy="0" r="2.05" fill="currentColor"/>
+                  <ellipse rx="11" ry="4.2"/>
+                  <ellipse rx="11" ry="4.2" transform="rotate(60)"/>
+                  <ellipse rx="11" ry="4.2" transform="rotate(120)"/>
+                </svg>
+              } @else if (selectedTech() === 'angular') {
+                <svg class="w-5 h-5" viewBox="0 0 250 250">
+                  <path d="M125 30L31.9 63.2l14.2 123.1L125 220l78.9-33.7 14.2-123.1L125 30z" fill="#dd0031"/>
+                  <path d="M125 64.5L78.6 168.3h22.6l9.6-24.6h48.3l9.6 24.6h22.6L125 64.5zm14.8 79.2h-29.6l14.8-37.4 14.8 37.4z" fill="#fff"/>
+                </svg>
+              } @else if (selectedTech() === 'vue') {
+                <svg class="w-5 h-5" viewBox="0 0 256 221">
+                  <path d="M204.8 0H256L128 220.8L0 0h51.2l76.8 132.4L204.8 0z" fill="#41B883"/>
+                  <path d="M176.6 0H208L128 138L48 0h31.4l48.6 84L176.6 0z" fill="#35495E"/>
+                </svg>
+              }
+              <span>{{ getTechLabel(selectedTech()) }}</span>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 transition-transform duration-200" [ngClass]="isTechOpen() ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          
+          <!-- Dropdown List Overlay -->
+          @if (isTechOpen()) {
+            <div class="absolute z-50 w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden py-1">
+              @for (tech of techOptions; track tech.id) {
+                <button
+                  type="button"
+                  (click)="selectTech(tech.id, $event)"
+                  class="flex items-center gap-3 w-full px-4 py-2.5 text-left text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors"
+                  [ngClass]="selectedTech() === tech.id ? 'text-brand-600 dark:text-brand-400 bg-brand-50/30 dark:bg-brand-950/10' : ''"
+                >
+                  @if (tech.id === 'react') {
+                    <svg class="w-5 h-5 text-[#00d8ff]" viewBox="-11.5 -10.23 23 20.46" fill="none" stroke="currentColor" stroke-width="1.2">
+                      <circle cx="0" cy="0" r="2.05" fill="currentColor"/>
+                      <ellipse rx="11" ry="4.2"/>
+                      <ellipse rx="11" ry="4.2" transform="rotate(60)"/>
+                      <ellipse rx="11" ry="4.2" transform="rotate(120)"/>
+                    </svg>
+                  } @else if (tech.id === 'angular') {
+                    <svg class="w-5 h-5" viewBox="0 0 250 250">
+                      <path d="M125 30L31.9 63.2l14.2 123.1L125 220l78.9-33.7 14.2-123.1L125 30z" fill="#dd0031"/>
+                      <path d="M125 64.5L78.6 168.3h22.6l9.6-24.6h48.3l9.6 24.6h22.6L125 64.5zm14.8 79.2h-29.6l14.8-37.4 14.8 37.4z" fill="#fff"/>
+                    </svg>
+                  } @else if (tech.id === 'vue') {
+                    <svg class="w-5 h-5" viewBox="0 0 256 221">
+                      <path d="M204.8 0H256L128 220.8L0 0h51.2l76.8 132.4L204.8 0z" fill="#41B883"/>
+                      <path d="M176.6 0H208L128 138L48 0h31.4l48.6 84L176.6 0z" fill="#35495E"/>
+                    </svg>
+                  }
+                  <span>{{ tech.label }}</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- 2. CSS Framework Selector -->
+      <div class="space-y-1 relative">
+        <label class="text-[10px] font-bold text-slate-400 dark:text-slate-550 uppercase tracking-wider">CSS Framework</label>
+        <div class="relative">
+          <button 
+            type="button"
+            (click)="toggleCssDropdown($event)"
+            [disabled]="isGenerating()"
+            class="flex items-center justify-between w-full pl-4 pr-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 text-sm font-semibold hover:border-slate-300 dark:hover:border-slate-600 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm"
+          >
+            <div class="flex items-center gap-3">
+              @if (selectedCss() === 'tailwind') {
+                <svg class="w-5 h-5 text-[#38bdf8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              } @else if (selectedCss() === 'bootstrap') {
+                <svg class="w-5 h-5 text-purple-650" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M12 1H4a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3zM4 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+                  <path d="M8.537 4.857A2.33 2.33 0 0 0 6.18 7.07v1.859c0 1.258.98 2.213 2.357 2.213 1.458 0 2.463-1.07 2.463-2.607 0-1.503-.984-2.528-2.463-2.528H8.537zm.004 3.754V6.015h.063c.725 0 1.218.47 1.218 1.298 0 .824-.493 1.3-1.218 1.3h-.063z"/>
+                </svg>
+              }
+              <span>{{ getCssLabel(selectedCss()) }}</span>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 transition-transform duration-200" [ngClass]="isCssOpen() ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          
+          <!-- Dropdown List Overlay -->
+          @if (isCssOpen()) {
+            <div class="absolute z-50 w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden py-1">
+              @for (css of cssOptions; track css.id) {
+                <button
+                  type="button"
+                  (click)="selectCss(css.id, $event)"
+                  class="flex items-center gap-3 w-full px-4 py-2.5 text-left text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors"
+                  [ngClass]="selectedCss() === css.id ? 'text-brand-600 dark:text-brand-400 bg-brand-50/30 dark:bg-brand-950/10' : ''"
+                >
+                  @if (css.id === 'tailwind') {
+                    <svg class="w-5 h-5 text-[#38bdf8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                      <path d="M2 17l10 5 10-5"></path>
+                      <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                  } @else if (css.id === 'bootstrap') {
+                    <svg class="w-5 h-5 text-purple-650" viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M12 1H4a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3zM4 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+                      <path d="M8.537 4.857A2.33 2.33 0 0 0 6.18 7.07v1.859c0 1.258.98 2.213 2.357 2.213 1.458 0 2.463-1.07 2.463-2.607 0-1.503-.984-2.528-2.463-2.528H8.537zm.004 3.754V6.015h.063c.725 0 1.218.47 1.218 1.298 0 .824-.493 1.3-1.218 1.3h-.063z"/>
+                    </svg>
+                  }
+                  <span>{{ css.label }}</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- 3. UI Library Selector -->
+      <div class="space-y-1 relative">
+        <label class="text-[10px] font-bold text-slate-400 dark:text-slate-550 uppercase tracking-wider">UI Library (Optional)</label>
+        <div class="relative">
+          <button 
+            type="button"
+            (click)="toggleUiDropdown($event)"
+            [disabled]="isGenerating()"
+            class="flex items-center justify-between w-full pl-4 pr-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 text-sm font-semibold hover:border-slate-300 dark:hover:border-slate-600 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm"
+          >
+            <div class="flex items-center gap-3">
+              @if (selectedUi() === 'material') {
+                <svg class="w-5 h-5 text-[#007fff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                  <polyline points="2 8.5 12 15 22 8.5"></polyline>
+                  <line x1="12" y1="22" x2="12" y2="15"></line>
+                </svg>
+              } @else if (selectedUi() === 'tailwindui') {
+                <svg class="w-5 h-5 text-[#38bdf8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              }
+              <span>{{ getUiLabel(selectedUi()) }}</span>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 transition-transform duration-200" [ngClass]="isUiOpen() ? 'rotate-180' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          
+          <!-- Dropdown List Overlay -->
+          @if (isUiOpen()) {
+            <div class="absolute z-50 w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden py-1">
+              @for (ui of uiOptions; track ui.id) {
+                <button
+                  type="button"
+                  (click)="selectUi(ui.id, $event)"
+                  class="flex items-center gap-3 w-full px-4 py-2.5 text-left text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/60 transition-colors"
+                  [ngClass]="selectedUi() === ui.id ? 'text-brand-600 dark:text-brand-400 bg-brand-50/30 dark:bg-brand-950/10' : ''"
+                >
+                  @if (ui.id === 'material') {
+                    <svg class="w-5 h-5 text-[#007fff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                      <polyline points="2 8.5 12 15 22 8.5"></polyline>
+                      <line x1="12" y1="22" x2="12" y2="15"></line>
+                    </svg>
+                  } @else if (ui.id === 'tailwindui') {
+                    <svg class="w-5 h-5 text-[#38bdf8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                      <path d="M2 17l10 5 10-5"></path>
+                      <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                  }
+                  <span>{{ ui.label }}</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- 4. Additional Instructions Text Area -->
+      <div class="space-y-1">
+        <label for="instructions" class="text-[10px] font-bold text-slate-400 dark:text-slate-550 uppercase tracking-wider">Additional Instructions</label>
+        <textarea 
+          id="instructions"
+          [(ngModel)]="additionalInstructions" 
+          [placeholder]="'INPUT.INSTRUCTIONS_PLACEHOLDER' | translate"
+          class="w-full min-h-[50px] h-[55px] max-h-[70px] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 placeholder-slate-400 resize-none shadow-sm hover:border-slate-300 dark:hover:border-slate-600 transition-all"
+        ></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Generate Button Section -->
+  <div class="pt-3 border-t border-slate-200/60 dark:border-slate-800 mt-3 bg-slate-50 dark:bg-transparent">
+    <button 
+      (click)="onSubmit()"
+      [disabled]="isGenerating()"
+      class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl font-bold flex items-center justify-center gap-2.5 transition-all duration-300 active:scale-98 disabled:opacity-50 disabled:pointer-events-none hover:scale-[1.02] hover:shadow-[0_8px_24px_-4px_rgba(37,99,235,0.3)]"
+    >
+      @if (isGenerating()) {
+        <!-- Premium loading spinner -->
+        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span>{{ 'INPUT.BUTTON_BUILDING' | translate }}</span>
+      } @else {
+        <!-- High-Fidelity Dual Sparkles vector -->
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3c.12 0 .24 0 .36 0C12.36 7.2 16.2 11.04 20.4 11.04c0 .12 0 .24 0 .36-4.2 0-8.04 3.84-8.04 8.04 0 .12-.12.24-.36.24-.12 0-.24 0-.36 0C11.64 15.48 7.8 11.64 3.6 11.64c0-.12 0-.24 0-.36 4.2 0 8.04-3.84 8.04-8.04 0-.12.12-.24.36-.24z"/>
+          <path d="M18 3c.06 0 .12 0 .18 0C18.18 5.1 19.9 6.82 22 6.82c0 .06 0 .12 0 .18-2.1 0-3.82 1.72-3.82 3.82 0 .06-.06.12-.18.12-.06 0-.12 0-.18 0C17.82 8.7 16.1 6.98 14 6.98c0-.06 0-.12 0-.18 2.1 0 3.82-1.72 3.82-3.82 0-.06.06-.12.18-.12z"/>
+        </svg>
+        <span>{{ 'INPUT.BUTTON_GENERATE' | translate }}</span>
+      }
+    </button>
+  </div>
+
+</div>

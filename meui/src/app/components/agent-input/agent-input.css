@@ -1,0 +1,15 @@
+/* Scoped AgentInputComponent styles. Brand layout definitions inherit from Tailwind. */
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-xxs {
+  font-size: 0.65rem;
+  line-height: 0.85rem;
+}
+option {
+  font-weight: 600;
+  color: #334155;
+  padding: 8px;
+}

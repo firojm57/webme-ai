@@ -1,0 +1,254 @@
+<!-- Desktop Sidebar (Stays slim on tablet and desktop) -->
+<nav class="hidden md:flex flex-col items-center justify-between py-6 w-20 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 min-h-screen shrink-0 z-30 shadow-[1px_0_0_0_rgba(0,0,0,0.02)]">
+  
+  <!-- Logo Section (Gradients and elegant shadows matching mockup) -->
+  <div class="flex items-center justify-center transform hover:scale-105 transition-transform duration-350 shrink-0">
+    <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-brand-500 via-brand-600 to-indigo-600 flex items-center justify-center shadow-[0_4px_14px_rgba(59,130,246,0.35)] relative overflow-hidden">
+      <!-- Three spheres in triangle matching mockup logo -->
+      <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="7" r="2.5" fill="currentColor" />
+        <circle cx="8" cy="15" r="2.5" fill="currentColor" />
+        <circle cx="16" cy="15" r="2.5" fill="currentColor" />
+        <!-- connecting faint paths -->
+        <line x1="12" y1="7" x2="8" y2="15" stroke="currentColor" stroke-opacity="0.2" />
+        <line x1="12" y1="7" x2="16" y2="15" stroke="currentColor" stroke-opacity="0.2" />
+        <line x1="8" y1="15" x2="16" y2="15" stroke="currentColor" stroke-opacity="0.2" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Navigation Middle Links (Clustered neatly at the top just like mockup) -->
+  <div class="flex flex-col items-center gap-3.5 mt-8 mb-auto">
+    @for (item of navItems; track item.id) {
+      <button 
+        (click)="onTabSelect(item.id)"
+        class="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 relative group"
+        [ngClass]="activeTab() === item.id 
+          ? 'bg-brand-50 text-brand-600 dark:bg-slate-800 dark:text-brand-400 shadow-[0_2px_8px_-2px_rgba(37,99,235,0.1)]' 
+          : 'text-slate-400 hover:text-slate-650 hover:bg-slate-50 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-300'"
+        [attr.aria-label]="item.translateKey | translate"
+      >
+        <!-- Active Left Pill Indicator -->
+        @if (activeTab() === item.id) {
+          <div class="absolute left-0 w-1 h-5 bg-brand-600 rounded-r-md transition-all duration-300"></div>
+        }
+
+        <!-- Inline Boxicons/Feather Vectors for Sharp Rendering -->
+        @if (item.id === 'dashboard') {
+          <svg class="w-5 h-5 transition-transform duration-350 group-hover:scale-105" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        } @else if (item.id === 'projects') {
+          <svg class="w-5 h-5 transition-transform duration-350 group-hover:scale-105" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+        } @else if (item.id === 'editor') {
+          <svg class="w-5 h-5 transition-transform duration-350 group-hover:scale-105" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        } @else if (item.id === 'settings') {
+          <svg class="w-5 h-5 transition-transform duration-350 group-hover:scale-105" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        } @else if (item.id === 'help') {
+          <svg class="w-5 h-5 transition-transform duration-350 group-hover:scale-105" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        }
+
+        <!-- Elegant Tooltip -->
+        <span class="absolute left-16 bg-slate-900 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap shadow-lg z-50">
+          {{ item.translateKey | translate }}
+        </span>
+      </button>
+    }
+  </div>
+
+  <!-- Bottom Interactive Section (Theme Toggler + Profile Picture) -->
+  <div class="flex flex-col items-center gap-4 mt-auto">
+    
+    <!-- Sun/Moon Theme Toggler -->
+    <button 
+      (click)="onThemeToggle()"
+      class="w-11 h-11 rounded-xl flex items-center justify-center text-slate-400 hover:text-brand-600 hover:bg-slate-50 dark:hover:bg-slate-800 dark:hover:text-brand-400 transition-all duration-300 relative group"
+      aria-label="Toggle theme mode"
+    >
+      @if (isDark()) {
+        <svg class="w-5 h-5 text-yellow-500 animate-pulse-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      } @else {
+        <svg class="w-5 h-5 text-slate-400 group-hover:text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      }
+      <span class="absolute left-16 bg-slate-900 text-white text-xs font-medium px-2.5 py-1.5 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap shadow-lg z-50">
+        Toggle Theme
+      </span>
+    </button>
+
+    <!-- Profile Section -->
+    <div class="relative w-10 h-10 rounded-full cursor-pointer group">
+      <!-- SVG Avatar fallback to look premium without loading broken HTTP links -->
+      <svg class="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800 text-slate-500 shadow-[0_2px_6px_rgba(0,0,0,0.04)]" viewBox="0 0 24 24">
+        <defs>
+          <radialGradient id="avatar-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.3"/>
+          </radialGradient>
+        </defs>
+        <rect width="24" height="24" rx="12" fill="url(#avatar-grad)" />
+        <circle cx="12" cy="9.5" r="3.5" fill="#2563eb" opacity="0.8"/>
+        <path d="M12 14c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z" fill="#2563eb" opacity="0.8"/>
+      </svg>
+      <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.15)]"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Navigation Sliding Drawer Overlay -->
+@if (mobileOpen()) {
+  <div 
+    (click)="onClose()" 
+    class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 md:hidden transition-opacity duration-300"
+    role="presentation"
+  ></div>
+}
+
+<aside 
+  class="fixed top-0 bottom-0 left-0 w-72 bg-white dark:bg-slate-900 z-50 shadow-2xl p-6 flex flex-col justify-between md:hidden transition-transform duration-300 transform"
+  [ngClass]="mobileOpen() ? 'translate-x-0' : '-translate-x-full'"
+>
+  <div>
+    <!-- Mobile Header -->
+    <div class="flex items-center justify-between pb-6 border-b border-slate-100 dark:border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-500 via-brand-600 to-indigo-600 flex items-center justify-center shadow-lg relative overflow-hidden shrink-0">
+          <svg class="w-6.5 h-6.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="7" r="2.5" fill="currentColor" />
+            <circle cx="8" cy="15" r="2.5" fill="currentColor" />
+            <circle cx="16" cy="15" r="2.5" fill="currentColor" />
+            <line x1="12" y1="7" x2="8" y2="15" stroke="currentColor" stroke-opacity="0.2" />
+            <line x1="12" y1="7" x2="16" y2="15" stroke="currentColor" stroke-opacity="0.2" />
+            <line x1="8" y1="15" x2="16" y2="15" stroke="currentColor" stroke-opacity="0.2" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-sm font-bold text-slate-800 dark:text-slate-200">{{ 'SIDEBAR.TITLE' | translate }}</h2>
+          <p class="text-xxs text-slate-400 dark:text-slate-500 font-medium">{{ 'SIDEBAR.SUBTITLE' | translate }}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <!-- Sun/Moon Theme Toggler in Mobile Menu -->
+        <button 
+          (click)="onThemeToggle()" 
+          class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+          aria-label="Toggle theme mode"
+        >
+          @if (isDark()) {
+            <svg class="w-4.5 h-4.5 text-yellow-500 animate-pulse-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          } @else {
+            <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          }
+        </button>
+        <button 
+          (click)="onClose()" 
+          class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+          aria-label="Close menu"
+        >
+          <!-- Cross icon -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Stacked Links -->
+    <div class="flex flex-col gap-2 mt-6">
+      @for (item of navItems; track item.id) {
+        <button 
+          (click)="onTabSelect(item.id)"
+          class="flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-300 w-full font-semibold"
+          [ngClass]="activeTab() === item.id 
+            ? 'bg-brand-50 text-brand-600 dark:bg-slate-800 dark:text-brand-400' 
+            : 'text-slate-500 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200'"
+        >
+          @if (item.id === 'dashboard') {
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          } @else if (item.id === 'projects') {
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+          } @else if (item.id === 'editor') {
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          } @else if (item.id === 'settings') {
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          } @else if (item.id === 'help') {
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          }
+          <span class="text-sm">{{ item.translateKey | translate }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Mobile User Profile -->
+  <div class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800">
+    <div class="relative w-10 h-10 rounded-full shrink-0">
+      <svg class="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 text-slate-500" viewBox="0 0 24 24">
+        <rect width="24" height="24" rx="12" fill="#eff6ff" />
+        <circle cx="12" cy="9.5" r="3.5" fill="#2563eb" opacity="0.8"/>
+        <path d="M12 14c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z" fill="#2563eb" opacity="0.8"/>
+      </svg>
+      <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+    </div>
+    <div class="overflow-hidden">
+      <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">Webme Developer</h4>
+      <p class="text-xs text-slate-400 dark:text-slate-500 font-medium truncate">active</p>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,43 @@
+{
+  "SIDEBAR": {
+    "TITLE": "AI Agent",
+    "SUBTITLE": "Configure and build with AI",
+    "DASHBOARD": "Dashboard",
+    "PROJECTS": "Projects",
+    "CODE": "Code",
+    "SETTINGS": "Settings",
+    "HELP": "Help & Support"
+  },
+  "INPUT": {
+    "UPLOAD_TITLE": "Upload Design or Reference",
+    "DRAG_DROP": "Drag and drop an image",
+    "OR": "or",
+    "CLICK_BROWSE": "click to browse",
+    "SUPPORT_FORMATS": "Supports: PNG, JPG, SVG (Max 10MB)",
+    "CONFIG_TITLE": "Project Configuration",
+    "TECHNOLOGY": "Technology",
+    "CSS_FRAMEWORK": "CSS Framework",
+    "LANGUAGE": "Language",
+    "UI_LIBRARY": "UI Library (Optional)",
+    "INSTRUCTIONS_LABEL": "Additional Instructions",
+    "INSTRUCTIONS_PLACEHOLDER": "e.g. Build a responsive dashboard with modern UI...",
+    "BUTTON_GENERATE": "Generate",
+    "BUTTON_BUILDING": "Generating..."
+  },
+  "OUTPUT": {
+    "READY_TITLE": "AI is ready",
+    "READY_SUBTITLE": "Provide your inputs on the left and let's build something amazing",
+    "GENERATING_TITLE": "AI is generating your agent...",
+    "GENERATING_SUBTITLE": "Assembling components, standard design tokens, and generating code files",
+    "FINISHED_TITLE": "AI Agent generated!",
+    "FINISHED_SUBTITLE": "Your custom design prototype has been built successfully!",
+    "CHIP_FAST": "Fast",
+    "CHIP_DEPTH": "In Depth",
+    "CHIP_MAGIC": "Magic AI",
+    "CHIP_HOLISTIC": "Holistic",
+    "CHIP_CANVAS": "Canvas",
+    "CHIP_QUIZZES": "Quizzes",
+    "CHAT_PLACEHOLDER": "Ask AI or give instructions...",
+    "CORE_INTELLIGENCE": "Core Intelligence"
+  }
+}
